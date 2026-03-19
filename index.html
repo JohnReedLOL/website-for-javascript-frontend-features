@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Basics Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 500px;
+        }
+        button {
+            padding: 8px 12px;
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #004494;
+        }
+        input {
+            padding: 8px;
+            width: 70%;
+            margin-right: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        /* A utility class we will toggle with JavaScript */
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+            padding: 5px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>JavaScript Demo</h1>
+
+        <div class="section">
+            <h2>1. DOM Manipulation</h2>
+            <p id="greeting-text">Hello! Click the button to change this text.</p>
+            <button id="change-text-btn">Change Text & Color</button>
+        </div>
+
+        <div class="section">
+            <h2>2. CSS Class Toggling</h2>
+            <p id="toggle-target">Watch my background change when you click the button.</p>
+            <button id="toggle-btn">Toggle Highlight</button>
+        </div>
+
+        <div class="section">
+            <h2>3. Forms & Dynamic Elements</h2>
+            <input type="text" id="item-input" placeholder="Type a new item here...">
+            <button id="add-item-btn">Add to List</button>
+            
+            <ul id="item-list">
+                <li>Initial Item 1</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // --- Feature 1: DOM Manipulation & Event Listening ---
+        
+        // 1. Select the elements using their IDs
+        const greetingText = document.getElementById('greeting-text');
+        const changeTextBtn = document.getElementById('change-text-btn');
+
+        // 2. Add an event listener to the button
+        changeTextBtn.addEventListener('click', function() {
+            // Modify the text content
+            greetingText.textContent = "The text has been changed using JavaScript!";
+            // Modify inline CSS styles directly
+            greetingText.style.color = "#0056b3";
+            greetingText.style.fontWeight = "bold";
+        });
+
+
+        // --- Feature 2: Toggling Classes ---
+        
+        const toggleTarget = document.getElementById('toggle-target');
+        const toggleBtn = document.getElementById('toggle-btn');
+
+        toggleBtn.addEventListener('click', function() {
+            // classList.toggle adds the class if it's missing, or removes it if it's there
+            toggleTarget.classList.toggle('highlight');
+        });
+
+
+        // --- Feature 3: Inputs & Creating Elements ---
+        
+        const itemInput = document.getElementById('item-input');
+        const addItemBtn = document.getElementById('add-item-btn');
+        const itemList = document.getElementById('item-list');
+
+        addItemBtn.addEventListener('click', function() {
+            // Get the value typed into the input field
+            const newItemText = itemInput.value.trim();
+
+            // Simple validation: check if the input is not empty
+            if (newItemText !== "") {
+                // Create a brand new <li> element in memory
+                const newListItem = document.createElement('li');
+                
+                // Set the text of the new <li>
+                newListItem.textContent = newItemText;
+
+                // Append the new <li> to the existing <ul>
+                itemList.appendChild(newListItem);
+
+                // Clear the input field for the next entry
+                itemInput.value = "";
+                
+                // Return focus to the input box for better user experience
+                itemInput.focus();
+            } else {
+                alert("Please enter some text before adding!");
+            }
+        });
+    </script>
+
+</body>
+</html>
